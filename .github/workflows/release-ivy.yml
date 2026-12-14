@@ -1,0 +1,32 @@
+name: Release
+on:
+  push:
+    tags: ['b1.7.3-ac.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      # build.gradle parses version from the tag, so assets match
+      # the Ivy layout (`tag/module-tag(-classifier).ext`).
+      RELEASE_VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+
+      - run: ./gradlew build checkMappings publishIvyPublicationToReleaseRepository --stacktrace
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          fail_on_unmatched_files: true
+          files: |
+            build/release/${{ github.ref_name }}/ivy-${{ github.ref_name }}.xml
+            build/release/${{ github.ref_name }}/nostalgia-${{ github.ref_name }}*.jar
+            build/release/${{ github.ref_name }}/nostalgia-${{ github.ref_name }}-tiny.gz
