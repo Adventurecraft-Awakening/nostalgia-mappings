@@ -1,2 +1,3 @@
 CLASS net/minecraft/class_595 net/minecraft/client/gui/screens/ConnectingScreen
 	FIELD field_2580 connection Lnet/minecraft/class_219;
+	CLASS 1

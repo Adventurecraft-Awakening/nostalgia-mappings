@@ -47,3 +47,4 @@ CLASS net/minecraft/class_477 net/minecraft/isom/IsomPreview
 		ARG 1 event
 	METHOD mouseReleased mouseReleased (Ljava/awt/event/MouseEvent;)V
 		ARG 1 event
+	CLASS 1

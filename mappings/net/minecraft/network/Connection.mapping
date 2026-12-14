@@ -38,3 +38,7 @@ CLASS net/minecraft/class_117 net/minecraft/network/Connection
 	METHOD method_1135 countDelayedPackets ()I
 	METHOD method_1137 writeTick ()Z
 	METHOD method_1139 readTick ()Z
+	CLASS 1
+	CLASS 2
+	CLASS 3
+	CLASS 4
