@@ -5,8 +5,8 @@ buildscript {
 			url = 'https://maven.glass-launcher.net/babric'
 		}
 		maven {
-			name "Fabric Repository"
-			url 'https://maven.fabricmc.net'
+			name = "Fabric Repository"
+			url = 'https://maven.fabricmc.net'
 		}
 		mavenCentral()
 	}
@@ -51,12 +51,12 @@ repositories {
 		url = 'https://maven.glass-launcher.net/babric'
 	}
 	maven {
-		name "Fabric Repository"
-		url 'https://maven.fabricmc.net'
+		name = "Fabric Repository"
+		url = 'https://maven.fabricmc.net'
 	}
 	maven {
-		name "Mojang"
-		url 'https://libraries.minecraft.net/'
+		name = "Mojang"
+		url = 'https://libraries.minecraft.net/'
 	}
 }
 
@@ -105,6 +105,7 @@ def libs = new File("build/libs/")
 def minecraftLibraries = configurations.minecraftLibraries
 
 import cuchaz.enigma.command.CheckMappingsCommand
+import groovy.xml.XmlSlurper
 import net.fabricmc.filament.task.MapJarTask
 import net.fabricmc.filament.task.DownloadTask
 import net.fabricmc.filament.task.UnpickJarTask
@@ -586,23 +587,23 @@ check.dependsOn javadocLint
 publishing {
 	publications {
 		maven(MavenPublication) {
-			groupId 'me.alphamode'
-			artifactId "nostalgia"
-			version nostalgiaVersion
+			groupId = 'me.alphamode'
+			artifactId = "nostalgia"
+			version = nostalgiaVersion
 
 			artifact(compressTiny.output) {
-				classifier "tiny"
+				classifier = "tiny"
 				builtBy compressTiny
 			}
 			artifact(tinyJar)
 			artifact(v2UnmergedNostalgiaJar) {
-				classifier "v2"
+				classifier = "v2"
 			}
 			artifact(v2MergedNostalgiaJar) {
-				classifier "mergedv2"
+				classifier = "mergedv2"
 			}
 			artifact(constantsJar) {
-				classifier "constants"
+				classifier = "constants"
 			}
 			artifact sourcesJar
 			artifact javadocJar
@@ -612,10 +613,10 @@ publishing {
 	repositories {
 		if (ENV.MAVEN_URL) {
 			maven {
-				url ENV.MAVEN_URL
+				url = ENV.MAVEN_URL
 				credentials {
-					username ENV.MAVEN_USERNAME
-					password ENV.MAVEN_PASSWORD
+					username = ENV.MAVEN_USERNAME
+					password = ENV.MAVEN_PASSWORD
 				}
 			}
 		}
